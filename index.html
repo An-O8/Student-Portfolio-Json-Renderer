@@ -1,0 +1,1923 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title id="page-title"></title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+    <style>
+        /* Reset */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Design tokens */
+        :root {
+            --purple: #534ab7;
+            --teal: #1d9e75;
+            --coral: #d85a30;
+            --bg: #f8f7fc;
+            --card: #ffffff;
+            --border: #e8e6f0;
+            --text: #1a1a2e;
+            --muted: #6b6b8a;
+            --nav-h: 58px;
+        }
+
+        [data-theme="dark"] {
+            --bg: #0f0f1a;
+            --card: #1a1a2e;
+            --border: #2a2a40;
+            --text: #e8e6f0;
+            --muted: #9090b0;
+        }
+
+        /* Base */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            transition:
+                background 0.3s,
+                color 0.3s;
+        }
+
+        a {
+            color: var(--purple);
+            text-decoration: none;
+        }
+
+        /* Navigation */
+        .nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            height: var(--nav-h);
+            background: var(--card);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            padding: 0 1.5rem;
+        }
+
+        .nav .brand {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--purple);
+            white-space: nowrap;
+            flex-shrink: 0;
+            margin-right: 1rem;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex: 1;
+            overflow-x: auto;
+            scrollbar-width: none;
+            padding: 0 0.5rem;
+        }
+
+        .nav-links::-webkit-scrollbar {
+            display: none;
+        }
+
+        .nav-links a {
+            font-size: 13px;
+            color: var(--muted);
+            white-space: nowrap;
+            flex-shrink: 0;
+            padding: 4px 0;
+            border-bottom: 2px solid transparent;
+            transition:
+                color 0.2s,
+                border-color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--purple);
+            border-color: var(--purple);
+        }
+
+        .dark-btn {
+            flex-shrink: 0;
+            margin-left: 1rem;
+            background: none;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 4px 12px;
+            font-size: 12px;
+            color: var(--muted);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+
+        /* Layout */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        section {
+            padding: 3.5rem 0;
+        }
+
+        .divider {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 0 1.5rem;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 1.75rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title i {
+            font-size: 22px;
+            color: var(--purple);
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 20px;
+        }
+
+        .bp {
+            background: #eeedfe;
+            color: #3c3489;
+        }
+
+        .bt {
+            background: #e1f5ee;
+            color: #085041;
+        }
+
+        .bc {
+            background: #faece7;
+            color: #993c1d;
+        }
+
+        .ba {
+            background: #faeeda;
+            color: #633806;
+        }
+
+        [data-theme="dark"] .bp {
+            background: #26215c;
+            color: #cecbf6;
+        }
+
+        [data-theme="dark"] .bt {
+            background: #04342c;
+            color: #9fe1cb;
+        }
+
+        [data-theme="dark"] .bc {
+            background: #4a1b0c;
+            color: #f5c4b3;
+        }
+
+        [data-theme="dark"] .ba {
+            background: #412402;
+            color: #fac775;
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, #eeedfe 0%, #e1f5ee 100%);
+            border-radius: 16px;
+            padding: 2.5rem;
+            display: flex;
+            align-items: center;
+            gap: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        [data-theme="dark"] .hero {
+            background: linear-gradient(135deg, #26215c 0%, #04342c 100%);
+        }
+
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: var(--purple);
+            border: 4px solid #fff;
+            box-shadow: 0 4px 20px rgba(83, 74, 183, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            font-weight: 600;
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+        .hero h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .hero .sub {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--purple);
+            margin-bottom: 12px;
+        }
+
+        .hero .intro {
+            font-size: 14px;
+            color: var(--muted);
+            max-width: 500px;
+            line-height: 1.7;
+        }
+
+        .badges-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 14px;
+        }
+
+        /* Stats */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 12px;
+            margin-top: 1.75rem;
+        }
+
+        .stat {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1rem;
+            text-align: center;
+            transition:
+                border-color 0.2s,
+                transform 0.2s;
+        }
+
+        .stat:hover {
+            border-color: var(--purple);
+            transform: translateY(-2px);
+        }
+
+        .stat .num {
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--purple);
+        }
+
+        .stat .lbl {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        /* About */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 12px;
+        }
+
+        .info-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 12px 14px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+        }
+
+        .info-row i {
+            font-size: 18px;
+            color: var(--purple);
+            margin-top: 1px;
+            flex-shrink: 0;
+        }
+
+        .info-row .k {
+            font-size: 11px;
+            color: var(--muted);
+            margin-bottom: 2px;
+        }
+
+        .info-row .v {
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .hobbies-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--muted);
+            margin-top: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        /* Academics */
+        .table-wrap {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        th {
+            padding: 10px 14px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: var(--muted);
+            border-bottom: 1px solid var(--border);
+            text-align: left;
+        }
+
+        td {
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background: rgba(83, 74, 183, 0.04);
+        }
+
+        .grade {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 2px 10px;
+            border-radius: 20px;
+        }
+
+        .gAp {
+            background: #eeedfe;
+            color: #3c3489;
+        }
+
+        .gA {
+            background: #e1f5ee;
+            color: #085041;
+        }
+
+        .gB {
+            background: #faeeda;
+            color: #633806;
+        }
+
+        [data-theme="dark"] .gAp {
+            background: #26215c;
+            color: #cecbf6;
+        }
+
+        [data-theme="dark"] .gA {
+            background: #04342c;
+            color: #9fe1cb;
+        }
+
+        [data-theme="dark"] .gB {
+            background: #412402;
+            color: #fac775;
+        }
+
+        .remark-good {
+            font-size: 12px;
+            color: #1d9e75;
+        }
+
+        .remark-ok {
+            font-size: 12px;
+            color: #d85a30;
+        }
+
+        .pct-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #eeedfe;
+            color: #3c3489;
+            border-radius: 10px;
+            padding: 10px 20px;
+            margin-top: 1rem;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        [data-theme="dark"] .pct-chip {
+            background: #26215c;
+            color: #cecbf6;
+        }
+
+        /* Clubs */
+        .clubs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 14px;
+        }
+
+        .club {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.25rem;
+            transition:
+                border-color 0.2s,
+                transform 0.2s;
+        }
+
+        .club:hover {
+            border-color: var(--purple);
+            transform: translateY(-2px);
+        }
+
+        .club i {
+            font-size: 26px;
+            color: var(--purple);
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .club h3 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .club p {
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        /* Video */
+        .video-wrap {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .video-player {
+            position: relative;
+            background: #0f0f1a;
+            aspect-ratio: 16/9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .video-gradient-bg {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 30% 40%,
+                    rgba(83, 74, 183, 0.4) 0%,
+                    transparent 60%),
+                radial-gradient(ellipse at 70% 60%,
+                    rgba(29, 158, 117, 0.3) 0%,
+                    transparent 55%);
+        }
+
+        .video-content {
+            position: relative;
+            text-align: center;
+            padding: 2rem;
+            z-index: 1;
+        }
+
+        .video-avatar-lg {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--purple);
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: 700;
+            color: #fff;
+            margin: 0 auto 1rem;
+        }
+
+        .video-play-btn {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.15);
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            color: #fff;
+            margin: 0 auto 1rem;
+            transition:
+                background 0.2s,
+                transform 0.2s;
+            cursor: pointer;
+        }
+
+        .video-player:hover .video-play-btn {
+            background: rgba(255, 255, 255, 0.25);
+            transform: scale(1.08);
+        }
+
+        .video-title {
+            color: #fff;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .video-sub {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 12px;
+        }
+
+        .video-meta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 1rem 1.25rem;
+        }
+
+        .video-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: var(--muted);
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 4px 12px;
+        }
+
+        .video-chip i {
+            font-size: 14px;
+            color: var(--purple);
+        }
+
+        /* Timeline */
+        .timeline {
+            border-left: 2px solid var(--border);
+            padding-left: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .ti {
+            position: relative;
+        }
+
+        .timeline .ti::before {
+            content: "";
+            position: absolute;
+            left: -1.65rem;
+            top: 7px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--purple);
+            border: 2px solid var(--card);
+        }
+
+        .ti-head {
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            letter-spacing: 0;
+            text-transform: none;
+        }
+
+        .ti-res {
+            margin-top: 4px;
+        }
+
+        /* Projects */
+        .proj-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+        }
+
+        .proj {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+            transition:
+                transform 0.2s,
+                box-shadow 0.2s;
+        }
+
+        .proj:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .proj-thumb {
+            height: 110px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+        }
+
+        .proj-body {
+            padding: 1.1rem 1.25rem;
+        }
+
+        .proj-tag {
+            display: inline-block;
+            margin-bottom: 8px;
+        }
+
+        .proj-body h3 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .proj-body p {
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        /* Certificates */
+        .certs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 12px;
+        }
+
+        .cert {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.25rem;
+            text-align: center;
+            cursor: pointer;
+            transition:
+                border-color 0.2s,
+                background 0.2s,
+                transform 0.2s;
+        }
+
+        .cert:hover {
+            border-color: var(--purple);
+            background: #eeedfe;
+            transform: scale(1.03);
+        }
+
+        [data-theme="dark"] .cert:hover {
+            background: #26215c;
+        }
+
+        .cert i {
+            font-size: 32px;
+            color: var(--purple);
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .cert .ct {
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .cert .cy {
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .resume-banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.25rem 1.5rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .resume-info {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .resume-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 12px;
+            background: var(--purple);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+        .resume-info h3 {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 3px;
+        }
+
+        .resume-info p {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .btn-download {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: var(--purple);
+            color: #fff;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition:
+                background 0.2s,
+                transform 0.15s;
+            white-space: nowrap;
+        }
+
+        .btn-download:hover {
+            background: #3c3489;
+            transform: translateY(-1px);
+        }
+
+        .btn-download i {
+            font-size: 16px;
+        }
+
+        /* Skills */
+        .skill-groups {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+        }
+
+        .sg {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.25rem;
+        }
+
+        .sg h3 {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--purple);
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .sb {
+            margin-bottom: 12px;
+        }
+
+        .sb-top {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--muted);
+            margin-bottom: 5px;
+        }
+
+        .sb-bg {
+            background: var(--border);
+            border-radius: 20px;
+            height: 7px;
+            overflow: hidden;
+        }
+
+        .sb-fill {
+            height: 100%;
+            width: 0;
+            border-radius: 20px;
+            background: linear-gradient(90deg, var(--purple), #7f77dd);
+            transition: width 1s ease;
+        }
+
+        /* Blog */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px;
+        }
+
+        .blog {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.25rem;
+            cursor: pointer;
+            transition:
+                border-color 0.2s,
+                transform 0.2s;
+        }
+
+        .blog:hover {
+            border-color: var(--purple);
+            transform: translateY(-2px);
+        }
+
+        .blog-meta {
+            font-size: 11px;
+            color: var(--muted);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .blog h3 {
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.5;
+            margin-bottom: 8px;
+        }
+
+        .blog p {
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .blog-read-more {
+            margin-top: 10px;
+            font-size: 12px;
+            color: var(--purple);
+            font-weight: 600;
+        }
+
+        /* Testimonials */
+        .testi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 16px;
+        }
+
+        .testi {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--purple);
+            border-radius: 12px;
+            padding: 1.25rem;
+        }
+
+        .testi .quote {
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.7;
+            font-style: italic;
+            margin-bottom: 12px;
+        }
+
+        .testi .who {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .avi {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .who-name {
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .who-role {
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        /* Contact */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .form-col {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .form-col input,
+        .form-col textarea {
+            padding: 10px 14px;
+            font-size: 13px;
+            font-family: inherit;
+            background: var(--card);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-col input:focus,
+        .form-col textarea:focus {
+            border-color: var(--purple);
+        }
+
+        .form-col textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        .btn-send {
+            width: fit-content;
+            padding: 10px 22px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #fff;
+            background: var(--purple);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-send:hover {
+            background: #3c3489;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .socials {
+            display: flex;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .soc {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: var(--card);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: var(--purple);
+            cursor: pointer;
+            transition:
+                background 0.2s,
+                color 0.2s;
+        }
+
+        .soc:hover {
+            background: var(--purple);
+            color: #fff;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--card);
+            border-top: 1px solid var(--border);
+            padding: 1.5rem;
+            text-align: center;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        footer p+p {
+            margin-top: 4px;
+        }
+
+        /* WordPress */
+        .wp-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 14px;
+        }
+
+        .wp-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.25rem;
+            transition:
+                border-color 0.2s,
+                transform 0.2s;
+        }
+
+        .wp-card:hover {
+            border-color: var(--purple);
+            transform: translateY(-2px);
+        }
+
+        .wp-card-head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .wp-card-head i {
+            font-size: 22px;
+            color: var(--purple);
+        }
+
+        .wp-card-head h3 {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .wp-card p {
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .wp-tag {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 20px;
+            margin-top: 8px;
+        }
+
+        /* Modals */
+        .cert-modal-overlay,
+        .video-modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.65);
+            z-index: 999;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            backdrop-filter: blur(4px);
+        }
+
+        .cert-modal-overlay.open,
+        .video-modal-overlay.open {
+            display: flex;
+        }
+
+        .cert-modal {
+            background: var(--card);
+            border-radius: 18px;
+            padding: 2rem 2.5rem;
+            max-width: 480px;
+            width: 100%;
+            position: relative;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+            animation: modalIn 0.25s ease;
+        }
+
+        @keyframes modalIn {
+            from {
+                transform: scale(0.92);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .cert-modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--border);
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            font-size: 16px;
+            cursor: pointer;
+            color: var(--muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cert-modal-icon {
+            font-size: 52px;
+            display: block;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .cert-modal h3 {
+            font-size: 18px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 6px;
+        }
+
+        .cert-modal .cert-modal-year {
+            text-align: center;
+            font-size: 13px;
+            color: var(--muted);
+            margin-bottom: 1.25rem;
+        }
+
+        .cert-mock {
+            background: linear-gradient(135deg, #eeedfe 0%, #e1f5ee 100%);
+            border-radius: 12px;
+            padding: 1.75rem 1.5rem;
+            text-align: center;
+            border: 2px dashed #9b94e8;
+        }
+
+        [data-theme="dark"] .cert-mock {
+            background: linear-gradient(135deg, #26215c 0%, #04342c 100%);
+        }
+
+        .cert-mock .cm-logo {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--purple);
+            margin-bottom: 8px;
+        }
+
+        .cert-mock .cm-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 6px;
+        }
+
+        .cert-mock .cm-name {
+            font-size: 15px;
+            color: var(--muted);
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+
+        .cert-mock .cm-seal {
+            font-size: 32px;
+        }
+
+        .video-modal {
+            background: #1a1a2e;
+            border-radius: 18px;
+            padding: 2.5rem 2rem;
+            max-width: 500px;
+            width: 100%;
+            position: relative;
+            text-align: center;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+            animation: modalIn 0.25s ease;
+        }
+
+        .video-modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            font-size: 16px;
+            cursor: pointer;
+            color: rgba(255, 255, 255, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .video-modal-content {
+            color: #fff;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .nav-links a {
+                display: none;
+            }
+
+            .hero {
+                gap: 1.5rem;
+                padding: 1.75rem;
+            }
+
+            .section-title {
+                font-size: 17px;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media print {
+
+            .nav,
+            .dark-btn {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- NAV -->
+    <nav class="nav" id="nav">
+        <span class="brand" id="nav-brand"></span>
+        <div class="nav-links" id="nav-links"></div>
+        <button class="dark-btn" id="darkBtn" onclick="toggleDark()"></button>
+    </nav>
+
+    <!-- HOME -->
+    <div class="container">
+        <section id="home">
+            <div class="hero">
+                <div class="avatar" id="hero-avatar"></div>
+                <div>
+                    <h1 id="hero-name"></h1>
+                    <div class="sub" id="hero-sub"></div>
+                    <p class="intro" id="hero-intro"></p>
+                    <div class="badges-row" id="hero-badges"></div>
+                </div>
+            </div>
+            <div class="stats-row" id="stats-row"></div>
+        </section>
+    </div>
+
+    <hr class="divider" />
+
+    <!-- ABOUT -->
+    <div class="container">
+        <section id="about">
+            <h2 class="section-title" id="about-title"></h2>
+            <div class="info-grid" id="about-grid"></div>
+            <div class="hobbies-label" id="hobbies-label"></div>
+            <div class="tags" id="hobbies-tags"></div>
+        </section>
+    </div>
+
+    <hr class="divider" />
+
+    <!-- ACADEMICS -->
+    <div class="container">
+        <section id="academics">
+            <h2 class="section-title" id="academics-title"></h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr id="academics-headers"></tr>
+                    </thead>
+                    <tbody id="academics-tbody"></tbody>
+                </table>
+            </div>
+            <div class="pct-chip" id="academics-summary">
+                <i class="ti ti-trophy"></i> <span></span>
+            </div>
+        </section>
+    </div>
+
+    <hr class="divider" />
+
+    <!-- CLUBS -->
+    <div class="container">
+        <section id="clubs">
+            <h2 class="section-title" id="clubs-title"></h2>
+            <div class="clubs-grid" id="clubs-grid"></div>
+        </section>
+    </div>
+
+    <hr class="divider" />
+
+    <!-- VIDEO -->
+    <div class="container">
+        <section id="video">
+            <h2 class="section-title" id="video-section-title"></h2>
+            <div class="video-wrap">
+                <div class="video-player" onclick="openVideoModal()">
+                    <div class="video-gradient-bg"></div>
+                    <div class="video-content">
+                        <div class="video-avatar-lg" id="video-avatar"></div>
+                        <div class="video-play-btn">
+                            <i class="ti ti-player-play-filled"></i>
+                        </div>
+                        <div class="video-title" id="video-title"></div>
+                        <div class="video-sub" id="video-sub"></div>
+                    </div>
+                </div>
+                <div class="video-meta-row" id="video-chips"></div>
+            </div>
+        </section>
+    </div>
+
+    <hr class="divider" />
+
+    <!-- ACHIEVEMENTS -->
+    <div class="container">
+        <section id="achievements">
+            <h2 class="section-title" id="achievements-title"></h2>
+            <div class="timeline" id="achievements-timeline"></div>
+        </section>
+    </div>
+
+    <hr class="divider" />
+
+    <!-- PROJECTS -->
+    <div class="container">
+        <section id="projects">
+            <h2 class="section-title" id="projects-title"></h2>
+            <div class="proj-grid" id="proj-grid"></div>
+        </section>
+    </div>
+
+    <hr class="divider" />
+
+    <!-- CERTIFICATES -->
+    <div class="container">
+        <section id="certs">
+            <h2 class="section-title" id="certs-title"></h2>
+            <div class="certs-grid" id="certs-grid"></div>
+            <div class="resume-banner" id="resume-banner"></div>
+        </section>
+    </div>
+
+    <hr class="divider" />
+
+    <!-- SKILLS -->
+    <div class="container">
+        <section id="skills">
+            <h2 class="section-title" id="skills-title"></h2>
+            <div class="skill-groups" id="skill-groups"></div>
+        </section>
+    </div>
+
+    <hr class="divider" />
+
+    <!-- BLOG -->
+    <div class="container">
+        <section id="blog">
+            <h2 class="section-title" id="blog-title"></h2>
+            <div class="blog-grid" id="blog-grid"></div>
+        </section>
+    </div>
+
+    <hr class="divider" />
+
+    <!-- TESTIMONIALS -->
+    <div class="container">
+        <section>
+            <h2 class="section-title" id="testimonials-title"></h2>
+            <div class="testi-grid" id="testi-grid"></div>
+        </section>
+    </div>
+
+    <hr class="divider" />
+
+    <!-- CONTACT -->
+    <div class="container">
+        <section id="contact">
+            <h2 class="section-title" id="contact-title"></h2>
+            <div class="contact-grid">
+                <div class="form-col">
+                    <input type="text" id="contact-name" />
+                    <input type="email" id="contact-email" />
+                    <input type="text" id="contact-subject" />
+                    <textarea id="contact-message"></textarea>
+                    <button class="btn-send" id="contact-send" onclick="markMessageSent()"></button>
+                </div>
+                <div class="contact-info" id="contact-info"></div>
+            </div>
+        </section>
+    </div>
+
+    <hr class="divider" />
+
+    <!-- WORDPRESS -->
+    <div class="container">
+        <section id="wordpress">
+            <h2 class="section-title" id="wordpress-title"></h2>
+            <div class="wp-grid" id="wp-grid"></div>
+        </section>
+    </div>
+
+    <footer id="footer"></footer>
+
+    <!-- CERT MODAL -->
+    <div class="cert-modal-overlay" id="certModalOverlay" onclick="closeCertModal(event)">
+        <div class="cert-modal">
+            <button class="cert-modal-close" id="cert-modal-close" onclick="closeCertModalBtn()"></button>
+            <div class="cert-modal-icon" id="certModalEmoji"></div>
+            <h3 id="certModalTitle"></h3>
+            <div class="cert-modal-year" id="certModalYear"></div>
+            <div class="cert-mock">
+                <div class="cm-logo" id="certModalLogo"></div>
+                <div class="cm-title" id="certModalEvent"></div>
+                <div class="cm-name" id="certModalName"></div>
+                <div class="cm-seal" id="certModalSeal"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- VIDEO MODAL -->
+    <div class="video-modal-overlay" id="videoModalOverlay" onclick="closeVideoModal(event)">
+        <div class="video-modal">
+            <button class="video-modal-close" id="video-modal-close" onclick="closeVideoModalBtn()"></button>
+            <div class="video-modal-content" id="video-modal-content"></div>
+        </div>
+    </div>
+
+    <script>
+        // Data-driven rendering────────────────────────────────────────────
+
+        async function loadData() {
+            const res = await fetch("data.json");
+            return res.json();
+        }
+
+        function render(d) {
+            const ui = d.ui;
+            window._ui = ui;
+
+            // <title> & nav
+            document.getElementById("page-title").textContent = d.meta.title;
+            document.getElementById("nav-brand").textContent = d.nav.brand;
+            document.getElementById("nav-links").innerHTML = d.nav.links
+                .map((l) => `<a href="${l.href}">${l.label}</a>`)
+                .join("");
+            renderUiLabels(ui);
+
+            // Hero
+            document.getElementById("hero-avatar").textContent = d.hero.initials;
+            document.getElementById("hero-name").textContent = d.hero.name;
+            document.getElementById("hero-sub").innerHTML =
+                `<i class="ti ti-school"></i> ${d.hero.sub}`;
+            document.getElementById("hero-intro").textContent = d.hero.intro;
+            document.getElementById("hero-badges").innerHTML = d.hero.badges
+                .map((b) => `<span class="badge ${b.cls}">${b.text}</span>`)
+                .join("");
+            document.getElementById("stats-row").innerHTML = d.hero.stats
+                .map(
+                    (s) => `<div class="stat">
+          <div class="num" data-target="${s.target}" data-suffix="${s.suffix}">0${s.suffix}</div>
+          <div class="lbl">${s.label}</div>
+        </div>`,
+                )
+                .join("");
+
+            // About
+            document.getElementById("about-grid").innerHTML = d.about.infoRows
+                .map(
+                    (r) => `<div class="info-row">
+          <i class="ti ${r.icon}"></i>
+          <div><div class="k">${r.key}</div><div class="v">${r.value}</div></div>
+        </div>`,
+                )
+                .join("");
+            document.getElementById("hobbies-tags").innerHTML = d.about.hobbies
+                .map((h) => `<span class="badge ${h.cls}">${h.text}</span>`)
+                .join("");
+
+            // Academics
+            document.getElementById("academics-tbody").innerHTML =
+                d.academics.subjects
+                .map(
+                    (s) => `<tr>
+          <td>${s.name}</td>
+          <td><span class="grade ${s.gradeCls}">${s.grade}</span></td>
+          <td>${s.score}</td>
+          <td class="${s.remarkCls}">${s.remark}</td>
+        </tr>`,
+                )
+                .join("");
+            document.querySelector("#academics-summary span").innerHTML =
+                d.academics.summary;
+
+            // Clubs
+            document.getElementById("clubs-grid").innerHTML = d.clubs
+                .map(
+                    (c) => `<div class="club">
+          <i class="ti ${c.icon}"></i>
+          <h3>${c.name}</h3>
+          <p>${c.desc}</p>
+        </div>`,
+                )
+                .join("");
+
+            // Video
+            document.getElementById("video-avatar").textContent = d.video.initials;
+            document.getElementById("video-title").textContent = d.video.title;
+            document.getElementById("video-sub").textContent = d.video.subtitle;
+            document.getElementById("video-chips").innerHTML = d.video.chips
+                .map(
+                    (c) =>
+                    `<div class="video-chip"><i class="ti ${c.icon}"></i> ${c.text}</div>`,
+                )
+                .join("");
+            document.getElementById("video-modal-content").innerHTML = `
+        <div style="font-size:52px;margin-bottom:1rem;">${d.video.modal.emoji}</div>
+        <div style="font-size:20px;font-weight:700;margin-bottom:8px;">${d.video.modal.name}</div>
+        <div style="font-size:14px;color:rgba(255,255,255,0.65);max-width:400px;margin:0 auto;">
+          ${d.video.modal.desc}<br><br>
+          <em style="font-size:12px;opacity:0.5;">${d.video.modal.note}</em>
+        </div>`;
+
+            // Achievements
+            document.getElementById("achievements-timeline").innerHTML =
+                d.achievements
+                .map(
+                    (a) => `<div class="ti">
+          <div class="ti-head">${a.name} <span class="badge ${a.yearCls}">${a.year}</span></div>
+          <div class="ti-res"><span class="badge ${a.resultCls}">${a.result}</span></div>
+        </div>`,
+                )
+                .join("");
+
+            // Projects
+            document.getElementById("proj-grid").innerHTML = d.projects
+                .map(
+                    (p) => `<div class="proj">
+          <div class="proj-thumb" style="background:${p.bg}">${p.emoji}</div>
+          <div class="proj-body">
+            <span class="badge ${p.badgeCls} proj-tag">${p.tag}</span>
+            <h3>${p.name}</h3>
+            <p>${p.desc}</p>
+          </div>
+        </div>`,
+                )
+                .join("");
+
+            // Certificates
+            document.getElementById("certs-grid").innerHTML = d.certificates
+                .map(
+                    (
+                        c,
+                    ) => `<div class="cert" onclick="openCertModal('${c.title}','${c.year}','${c.emoji}','${c.event}')">
+          <i class="ti ${c.icon}"></i>
+          <div class="ct">${c.title}</div>
+          <div class="cy">${c.year} · ${ui.labels.certificateClick}</div>
+        </div>`,
+                )
+                .join("");
+
+            // Resume banner
+            document.getElementById("resume-banner").innerHTML = `
+        <div class="resume-info">
+          <div class="resume-icon"><i class="ti ti-file-cv"></i></div>
+          <div>
+            <h3>${d.resume.name}</h3>
+            <p>${d.resume.subtitle}</p>
+          </div>
+        </div>
+        <button class="btn-download" onclick="downloadResume()">
+          <i class="ti ti-download"></i> ${ui.labels.resumeDownload}
+        </button>`;
+
+            // Skills
+            document.getElementById("skill-groups").innerHTML = d.skills
+                .map(
+                    (g) => `<div class="sg">
+          <h3><i class="ti ${g.icon}"></i> ${g.group}</h3>
+          ${g.items
+            .map(
+              (s) => `<div class="sb">
+            <div class="sb-top"><span>${s.name}</span><span>${s.pct}%</span></div>
+            <div class="sb-bg"><div class="sb-fill" data-w="${s.pct}"></div></div>
+          </div>`,
+            )
+            .join("")}
+        </div>`,
+                )
+                .join("");
+
+            // Blog
+            document.getElementById("blog-grid").innerHTML = d.blog
+                .map(
+                    (b) => `<div class="blog">
+          <div class="blog-meta">
+            <i class="ti ti-calendar-event"></i> ${b.date}
+            <span class="badge ${b.badgeCls}">${b.badgeText}</span>
+          </div>
+          <h3>${b.title}</h3>
+          <p>${b.excerpt}</p>
+          <div class="blog-read-more">${ui.labels.readMore}</div>
+        </div>`,
+                )
+                .join("");
+
+            // Testimonials
+            document.getElementById("testi-grid").innerHTML = d.testimonials
+                .map(
+                    (t) => `<div class="testi">
+          <p class="quote">"${t.quote}"</p>
+          <div class="who">
+            <div class="avi" style="background:${t.aviBg};color:${t.aviColor}">${t.initials}</div>
+            <div>
+              <div class="who-name">${t.name}</div>
+              <div class="who-role">${t.role}</div>
+            </div>
+          </div>
+        </div>`,
+                )
+                .join("");
+
+            // Contact
+            const c = d.contact;
+            document.getElementById("contact-info").innerHTML = `
+        <div class="info-row"><i class="ti ti-mail"></i><div><div class="k">${ui.labels.contactInfo.email}</div><div class="v">${c.email}</div></div></div>
+        <div class="info-row"><i class="ti ti-map-pin"></i><div><div class="k">${ui.labels.contactInfo.location}</div><div class="v">${c.location}</div></div></div>
+        <div class="info-row"><i class="ti ti-school"></i><div><div class="k">${ui.labels.contactInfo.school}</div><div class="v">${c.school}</div></div></div>
+        <div class="info-row"><i class="ti ti-clock"></i><div><div class="k">${ui.labels.contactInfo.responseTime}</div><div class="v">${c.responseTime}</div></div></div>
+        <div class="socials">
+          ${c.socials.map((s) => `<div class="soc" title="${s.title}"><i class="ti ${s.icon}"></i></div>`).join("")}
+        </div>`;
+
+            // WordPress
+            document.getElementById("wp-grid").innerHTML = d.wordpress
+                .map(
+                    (w) => `<div class="wp-card">
+          <div class="wp-card-head">
+            <i class="ti ${w.icon}"></i>
+            <h3>${w.title}</h3>
+          </div>
+          <p>${w.desc}</p>
+          <span class="wp-tag ${w.tagCls}">${w.tag}</span>
+        </div>`,
+                )
+                .join("");
+
+            // Footer
+            document.getElementById("footer").innerHTML = `
+        <p>${d.meta.footerText}</p>
+        <p>${d.meta.footerSub}</p>`;
+
+            // Store resume data for download
+            window._resumeData = d.resume;
+
+            // Store hero name for cert modal
+            window._heroName = d.hero.name;
+            document.getElementById("certModalName").textContent =
+                `${ui.labels.awardedTo} ${d.hero.name}`;
+
+            // Kick off observers after DOM is ready
+            initObservers();
+        }
+
+        function renderUiLabels(ui) {
+            Object.entries(ui.sections).forEach(([key, section]) => {
+                const title = document.getElementById(`${key}-title`) ||
+                    document.getElementById(`${key}-section-title`);
+                if (title) {
+                    title.innerHTML = `<i class="ti ${section.icon}"></i> ${section.title}`;
+                }
+            });
+
+            document.getElementById("hobbies-label").textContent = ui.labels.hobbies;
+            document.getElementById("academics-headers").innerHTML = ui.labels.academicsHeaders
+                .map((header) => `<th>${header}</th>`)
+                .join("");
+
+            const fields = ui.labels.contactFields;
+            document.getElementById("contact-name").placeholder = fields.name;
+            document.getElementById("contact-email").placeholder = fields.email;
+            document.getElementById("contact-subject").placeholder = fields.subject;
+            document.getElementById("contact-message").placeholder = fields.message;
+            document.getElementById("contact-send").textContent = fields.send;
+
+            document.getElementById("cert-modal-close").textContent = ui.labels.close;
+            document.getElementById("video-modal-close").textContent = ui.labels.close;
+            document.getElementById("certModalLogo").textContent = ui.labels.certificateLogo;
+            document.getElementById("certModalSeal").textContent =
+                ui.labels.certificateSeal || "";
+
+            renderThemeToggle(false);
+        }
+
+        function renderThemeToggle(isDark) {
+            const ui = window._ui;
+            if (!ui) return;
+
+            const theme = ui.themeToggle;
+            const icon = isDark ? theme.lightIcon : theme.darkIcon;
+            const label = isDark ? theme.light : theme.dark;
+            document.getElementById("darkBtn").innerHTML =
+                `<i class="ti ${icon}"></i> ${label}`;
+        }
+
+        // Initialise
+        loadData()
+            .then(render)
+            .catch((err) => {
+                document.body.innerHTML = `<p style="padding:2rem;color:red;">Failed to load data.json: ${err.message}</p>`;
+            });
+
+        // Observers
+        function initObservers() {
+            const statsRow = document.querySelector(".stats-row");
+            const skillGroups = document.querySelector(".skill-groups");
+
+            if (statsRow) {
+                new IntersectionObserver(
+                    (entries) => {
+                        if (entries[0].isIntersecting) {
+                            animateCounters();
+                        }
+                    }, {
+                        threshold: 0.3
+                    },
+                ).observe(statsRow);
+            }
+
+            if (skillGroups) {
+                new IntersectionObserver(
+                    (entries) => {
+                        if (entries[0].isIntersecting) {
+                            animateBars();
+                        }
+                    }, {
+                        threshold: 0.3
+                    },
+                ).observe(skillGroups);
+            }
+        }
+
+        // Helpers
+        function toggleDark() {
+            const html = document.documentElement;
+            const isDark = html.getAttribute("data-theme") === "dark";
+            html.setAttribute("data-theme", isDark ? "light" : "dark");
+            renderThemeToggle(!isDark);
+        }
+
+        function markMessageSent() {
+            const ui = window._ui;
+            if (!ui) return;
+            document.getElementById("contact-send").textContent =
+                ui.labels.contactFields.sent;
+        }
+
+        function animateCounters() {
+            document.querySelectorAll("[data-target]").forEach((el) => {
+                const target = +el.dataset.target;
+                const suffix = el.dataset.suffix;
+                let count = 0;
+                const step = () => {
+                    count = Math.min(count + Math.ceil(target / 50), target);
+                    el.textContent = count + suffix;
+                    if (count < target) requestAnimationFrame(step);
+                };
+                step();
+            });
+        }
+
+        function animateBars() {
+            document.querySelectorAll("[data-w]").forEach((bar) => {
+                bar.style.width = bar.dataset.w + "%";
+            });
+        }
+
+        function openCertModal(title, year, emoji, event) {
+            document.getElementById("certModalTitle").textContent = title;
+            document.getElementById("certModalYear").textContent = year;
+            document.getElementById("certModalEmoji").textContent = emoji;
+            document.getElementById("certModalEvent").textContent = event;
+            document.getElementById("certModalOverlay").classList.add("open");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeCertModal(e) {
+            if (e.target === document.getElementById("certModalOverlay"))
+                closeCertModalBtn();
+        }
+
+        function closeCertModalBtn() {
+            document.getElementById("certModalOverlay").classList.remove("open");
+            document.body.style.overflow = "";
+        }
+
+        function openVideoModal() {
+            document.getElementById("videoModalOverlay").classList.add("open");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeVideoModal(e) {
+            if (e.target === document.getElementById("videoModalOverlay"))
+                closeVideoModalBtn();
+        }
+
+        function closeVideoModalBtn() {
+            document.getElementById("videoModalOverlay").classList.remove("open");
+            document.body.style.overflow = "";
+        }
+
+        function downloadResume() {
+            const r = window._resumeData;
+            if (!r) return;
+            const btn = event.currentTarget;
+            const labels = window._ui.labels;
+            btn.innerHTML = `<i class="ti ti-check"></i> ${labels.resumeDownloading}`;
+            btn.style.background = "#1D9E75";
+            const blob = new Blob([r.content], {
+                type: "text/plain"
+            });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = r.filename;
+            a.click();
+            URL.revokeObjectURL(url);
+            setTimeout(() => {
+                btn.innerHTML = `<i class="ti ti-download"></i> ${labels.resumeDownload}`;
+                btn.style.background = "";
+            }, 2500);
+        }
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") {
+                closeCertModalBtn();
+                closeVideoModalBtn();
+            }
+        });
+    </script>
+</body>
+
+</html>

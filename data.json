@@ -1,0 +1,315 @@
+{
+  "meta": {
+    "title": "Aarav Sharma – Student Portfolio | GEMMA Clubs",
+    "footerText": "© 2026 Aarav Sharma · GEMMA Clubs Student Portfolio · Sunrise International School, New Delhi",
+    "footerSub": "Built with HTML, CSS & JavaScript"
+  },
+  "ui": {
+    "themeToggle": {
+      "dark": "Dark",
+      "light": "Light",
+      "darkIcon": "ti-moon",
+      "lightIcon": "ti-sun"
+    },
+    "sections": {
+      "about": { "icon": "ti-user-circle", "title": "About me" },
+      "academics": { "icon": "ti-book-2", "title": "Academic performance" },
+      "clubs": { "icon": "ti-users-group", "title": "GEMMA club participation" },
+      "video": { "icon": "ti-video", "title": "Video introduction" },
+      "achievements": { "icon": "ti-award", "title": "Competition achievements" },
+      "projects": { "icon": "ti-bulb", "title": "Project showcase" },
+      "certs": { "icon": "ti-certificate", "title": "Certificates gallery" },
+      "skills": { "icon": "ti-chart-bar", "title": "Skills" },
+      "blog": { "icon": "ti-pencil", "title": "Student blog" },
+      "testimonials": { "icon": "ti-quote", "title": "Testimonials" },
+      "contact": { "icon": "ti-mail", "title": "Contact" },
+      "wordpress": { "icon": "ti-brand-wordpress", "title": "WordPress theme customisations" }
+    },
+    "labels": {
+      "hobbies": "Hobbies & interests",
+      "academicsHeaders": ["Subject", "Grade", "Score", "Remarks"],
+      "certificateClick": "Click to view",
+      "certificateLogo": "🎓 GEMMA Clubs · Certificate of Achievement",
+      "certificateSeal": "🏅",
+      "resumeDownload": "Download Resume",
+      "resumeDownloading": "Downloading…",
+      "readMore": "Read more →",
+      "awardedTo": "Awarded to",
+      "close": "×",
+      "contactFields": {
+        "name": "Your name",
+        "email": "Your email",
+        "subject": "Subject",
+        "message": "Your message...",
+        "send": "Send message",
+        "sent": "Message sent ✓"
+      },
+      "contactInfo": {
+        "email": "Email",
+        "location": "Location",
+        "school": "School",
+        "responseTime": "Response time"
+      }
+    }
+  },
+  "nav": {
+    "brand": "Aarav Sharma",
+    "links": [
+      { "href": "#home",        "label": "Home" },
+      { "href": "#about",       "label": "About" },
+      { "href": "#academics",   "label": "Academics" },
+      { "href": "#clubs",       "label": "Clubs" },
+      { "href": "#video",       "label": "Video Intro" },
+      { "href": "#achievements","label": "Achievements" },
+      { "href": "#projects",    "label": "Projects" },
+      { "href": "#certs",       "label": "Certificates" },
+      { "href": "#skills",      "label": "Skills" },
+      { "href": "#blog",        "label": "Blog" },
+      { "href": "#wordpress",   "label": "WordPress" },
+      { "href": "#contact",     "label": "Contact" }
+    ]
+  },
+  "hero": {
+    "initials": "AS",
+    "name": "Aarav Sharma",
+    "sub": "Grade 8 &nbsp;·&nbsp; Sunrise International School &nbsp;·&nbsp; New Delhi, India",
+    "intro": "Passionate about mathematics, coding, public speaking, and scientific innovation. Through GEMMA Clubs, I continuously develop my skills and participate in national and international competitions to become the best version of myself.",
+    "badges": [
+      { "text": "Abacus Champion", "cls": "bp" },
+      { "text": "Young Coder",     "cls": "bt" },
+      { "text": "Public Speaker",  "cls": "bc" },
+      { "text": "Science Innovator","cls": "ba" }
+    ],
+    "stats": [
+      { "target": 92, "suffix": "%", "label": "Overall %" },
+      { "target": 5,  "suffix": "",  "label": "GEMMA Clubs" },
+      { "target": 8,  "suffix": "",  "label": "Competitions" },
+      { "target": 3,  "suffix": "",  "label": "Gold Medals" },
+      { "target": 6,  "suffix": "",  "label": "Projects Built" }
+    ]
+  },
+  "about": {
+    "infoRows": [
+      { "icon": "ti-id-badge",    "key": "Full name",          "value": "Aarav Sharma" },
+      { "icon": "ti-calendar",    "key": "Date of birth",      "value": "14 March 2011" },
+      { "icon": "ti-school",      "key": "School",             "value": "Sunrise International School" },
+      { "icon": "ti-number",      "key": "Grade",              "value": "Grade 8 (2024–25)" },
+      { "icon": "ti-map-pin",     "key": "City / Country",     "value": "New Delhi, India" },
+      { "icon": "ti-rocket",      "key": "Career aspiration",  "value": "Aerospace Engineer" },
+      { "icon": "ti-star",        "key": "GEMMA member since", "value": "2022 (3 years)" },
+      { "icon": "ti-language",    "key": "Languages",          "value": "Hindi, English" }
+    ],
+    "hobbies": [
+      { "text": "Mathematics",        "cls": "bp" },
+      { "text": "Coding",             "cls": "bt" },
+      { "text": "Robotics",           "cls": "bc" },
+      { "text": "Public Speaking",    "cls": "ba" },
+      { "text": "Chess",              "cls": "bp" },
+      { "text": "Science Experiments","cls": "bt" },
+      { "text": "Abacus",            "cls": "bc" },
+      { "text": "Reading",           "cls": "ba" }
+    ]
+  },
+  "academics": {
+    "subjects": [
+      { "name": "Mathematics",     "grade": "A+", "gradeCls": "gAp", "score": "98%", "remark": "Outstanding", "remarkCls": "remark-good" },
+      { "name": "Science",         "grade": "A",  "gradeCls": "gA",  "score": "94%", "remark": "Excellent",   "remarkCls": "remark-good" },
+      { "name": "English",         "grade": "A",  "gradeCls": "gA",  "score": "91%", "remark": "Excellent",   "remarkCls": "remark-good" },
+      { "name": "Computer Science","grade": "A+", "gradeCls": "gAp", "score": "97%", "remark": "Outstanding", "remarkCls": "remark-good" },
+      { "name": "Social Studies",  "grade": "B+", "gradeCls": "gB",  "score": "85%", "remark": "Very Good",   "remarkCls": "remark-ok"   }
+    ],
+    "summary": "Overall: 92% &nbsp;·&nbsp; Class Rank: 3rd &nbsp;·&nbsp; Academic Year: 2024–25"
+  },
+  "clubs": [
+    { "icon": "ti-calculator",    "name": "Abacus Club",          "desc": "2 years · State-level finalist · Mental arithmetic speed champion" },
+    { "icon": "ti-math-function", "name": "Mathematics Club",     "desc": "National Olympiad participant · 1st in school math quiz (2024)" },
+    { "icon": "ti-code",          "name": "Coding Club",          "desc": "5 Scratch projects built · Participated in 3 national coding challenges" },
+    { "icon": "ti-microphone-2",  "name": "Public Speaking Club", "desc": "2× inter-school debate winner · International speaker competition finalist" },
+    { "icon": "ti-flask",         "name": "Science Club",         "desc": "Young Scientist Award finalist · Built 2 working demonstration models" }
+  ],
+  "video": {
+    "initials": "AS",
+    "title": "Hi, I'm Aarav Sharma 👋",
+    "subtitle": "Watch my 2-minute introduction",
+    "chips": [
+      { "icon": "ti-clock",    "text": "2 min 18 sec" },
+      { "icon": "ti-school",   "text": "Grade 8 · Sunrise International School" },
+      { "icon": "ti-map-pin",  "text": "New Delhi, India" },
+      { "icon": "ti-star",     "text": "GEMMA Clubs Member since 2022" }
+    ],
+    "modal": {
+      "emoji": "👋",
+      "name": "Hi, I'm Aarav Sharma!",
+      "desc": "Grade 8 student at Sunrise International School, New Delhi.<br>Passionate about maths, coding, public speaking &amp; science.",
+      "note": "(In your final WordPress build, embed your YouTube or Vimeo video here.)"
+    }
+  },
+  "achievements": [
+    { "name": "International Abacus Olympiad",            "year": "2024", "result": "🥇 Gold Medal",           "yearCls": "ba", "resultCls": "ba" },
+    { "name": "International Essay Writing Competition",   "year": "2024", "result": "🥈 Silver Medal",         "yearCls": "bt", "resultCls": "bt" },
+    { "name": "National Science Fair – Young Scientist Award", "year": "2023", "result": "Top 20 Finalist",    "yearCls": "bp", "resultCls": "bp" },
+    { "name": "International Student Speaker Competition", "year": "2023", "result": "🥉 Bronze Medal",         "yearCls": "bc", "resultCls": "bc" },
+    { "name": "National Mathematics Olympiad",             "year": "2023", "result": "🥇 Gold Medal",           "yearCls": "ba", "resultCls": "ba" },
+    { "name": "State Coding Challenge",                    "year": "2022", "result": "🥇 1st Place",            "yearCls": "bt", "resultCls": "bt" },
+    { "name": "Abacus State Championship",                 "year": "2022", "result": "🥇 Gold Medal",           "yearCls": "ba", "resultCls": "ba" },
+    { "name": "International Painting Olympics",           "year": "2022", "result": "Participation Certificate","yearCls": "bp","resultCls": "bp" }
+  ],
+  "projects": [
+    { "emoji": "🌱", "bg": "#E1F5EE", "badgeCls": "bt", "tag": "Science",  "name": "Smart Irrigation System",   "desc": "Arduino + soil moisture sensors auto-watering system. Won School Innovation Award 2024." },
+    { "emoji": "🎮", "bg": "#EEEDFE", "badgeCls": "bp", "tag": "Coding",   "name": "Temple Adventure (Scratch)", "desc": "Multi-level platformer with scoring and power-ups. Built in Scratch, 200+ plays." },
+    { "emoji": "🌍", "bg": "#FAECE7", "badgeCls": "bc", "tag": "HTML / CSS","name": "Climate Change Website",    "desc": "Educational site with infographics and quizzes. Presented at school tech fest." },
+    { "emoji": "🤖", "bg": "#FAEEDA", "badgeCls": "ba", "tag": "Robotics",  "name": "Line-Following Robot",      "desc": "IR sensors + DC motors. Demonstrated at GEMMA Science Exhibition 2023." },
+    { "emoji": "📊", "bg": "#E1F5EE", "badgeCls": "bt", "tag": "Math",      "name": "Abacus Teaching App",       "desc": "Interactive Scratch app teaching abacus basics. Used in club sessions with juniors." },
+    { "emoji": "♟️", "bg": "#EEEDFE", "badgeCls": "bp", "tag": "Python",    "name": "Chess Puzzle Solver",       "desc": "Python program solving common chess tactics puzzles. Personal project, ongoing." }
+  ],
+  "certificates": [
+    { "title": "Gold – Abacus Olympiad",    "year": "2024", "emoji": "🥇", "event": "International Abacus Olympiad · Gold Medal",                      "icon": "ti-medal" },
+    { "title": "Silver – Essay Writing",    "year": "2024", "emoji": "🥈", "event": "International Essay Writing Competition · Silver Medal",            "icon": "ti-medal" },
+    { "title": "Young Scientist Finalist",  "year": "2023", "emoji": "🔬", "event": "National Science Fair · Top 20 Finalist",                          "icon": "ti-certificate" },
+    { "title": "Bronze – Student Speaker",  "year": "2023", "emoji": "🥉", "event": "International Student Speaker Competition · Bronze Medal",          "icon": "ti-medal" },
+    { "title": "School Innovation Award",   "year": "2024", "emoji": "🏆", "event": "GEMMA Science Exhibition · Best Innovation Project",               "icon": "ti-award" },
+    { "title": "Gold – Maths Olympiad",     "year": "2023", "emoji": "🥇", "event": "National Mathematics Olympiad · Gold Medal",                       "icon": "ti-star" },
+    { "title": "State Coding Champion",     "year": "2022", "emoji": "💻", "event": "State Coding Challenge · 1st Place",                               "icon": "ti-trophy" },
+    { "title": "Painting Olympics",         "year": "2022", "emoji": "🎨", "event": "International Painting Olympics · Participation Certificate",       "icon": "ti-certificate" }
+  ],
+  "resume": {
+    "name": "Aarav Sharma — Student Resume",
+    "subtitle": "Academics · GEMMA Clubs · Competitions · Projects · Skills · 2024–25",
+    "filename": "Aarav_Sharma_Resume_2025.txt",
+    "content": "AARAV SHARMA — STUDENT RESUME\n=============================\nGrade 8 · Sunrise International School · New Delhi, India\nGEMMA Clubs Member since 2022\naarav.sharma@example.com\n\nACADEMICS\n---------\nMathematics:        98% (A+) · Outstanding\nComputer Science:   97% (A+) · Outstanding\nScience:            94% (A)  · Excellent\nEnglish:            91% (A)  · Excellent\nSocial Studies:     85% (B+) · Very Good\nOverall: 92% · Class Rank: 3rd · Year: 2024–25\n\nGEMMA CLUBS\n-----------\n• Abacus Club – 2 years · State-level finalist\n• Mathematics Club – National Olympiad participant\n• Coding Club – 5 Scratch projects · 3 national challenges\n• Public Speaking Club – 2× inter-school debate winner\n• Science Club – Young Scientist Award finalist\n\nCOMPETITION ACHIEVEMENTS\n------------------------\n🥇 Gold – International Abacus Olympiad (2024)\n🥈 Silver – International Essay Writing Competition (2024)\n🏆 School Innovation Award (2024)\n🥉 Bronze – International Student Speaker Competition (2023)\n🔬 Young Scientist Finalist – National Science Fair (2023)\n🥇 Gold – National Mathematics Olympiad (2023)\n🥇 1st Place – State Coding Challenge (2022)\n🥇 Gold – Abacus State Championship (2022)\n\nPROJECTS\n--------\n• Smart Irrigation System (Arduino · School Innovation Award 2024)\n• Temple Adventure – Scratch Game (200+ plays)\n• Climate Change Educational Website (HTML/CSS)\n• Line-Following Robot (GEMMA Exhibition 2023)\n• Abacus Teaching App (Scratch)\n• Chess Puzzle Solver (Python · ongoing)\n\nSKILLS\n------\nAcademic:  Mental Math 95% · Logical Reasoning 90% · Problem Solving 88%\nTechnical: Scratch/Coding 85% · HTML/CSS 75% · Canva/PPT 88%\nSoft:      Teamwork 92% · Public Speaking 90% · Leadership 85%\n\nLANGUAGES:  Hindi, English\nASPIRATION: Aerospace Engineer\n"
+  },
+  "skills": [
+    {
+      "group": "Academic skills",
+      "icon": "ti-brain",
+      "items": [
+        { "name": "Mental Math",       "pct": 95 },
+        { "name": "Logical Reasoning", "pct": 90 },
+        { "name": "Problem Solving",   "pct": 88 }
+      ]
+    },
+    {
+      "group": "Technical skills",
+      "icon": "ti-code",
+      "items": [
+        { "name": "Scratch / Coding",    "pct": 85 },
+        { "name": "HTML / CSS",          "pct": 75 },
+        { "name": "Canva / PowerPoint",  "pct": 88 }
+      ]
+    },
+    {
+      "group": "Soft skills",
+      "icon": "ti-heart",
+      "items": [
+        { "name": "Public Speaking", "pct": 90 },
+        { "name": "Leadership",      "pct": 85 },
+        { "name": "Teamwork",        "pct": 92 }
+      ]
+    }
+  ],
+  "blog": [
+    {
+      "date": "June 2025",
+      "badgeCls": "bp",
+      "badgeText": "Abacus",
+      "title": "How Abacus improved my mental math skills",
+      "excerpt": "Two years ago I could barely multiply 3-digit numbers mentally. Here's what daily abacus practice changed for me..."
+    },
+    {
+      "date": "March 2024",
+      "badgeCls": "bt",
+      "badgeText": "Public Speaking",
+      "title": "My experience at the International Student Speaker Competition",
+      "excerpt": "Standing on that stage in front of 500 people was terrifying. But it was the best thing I've ever done for my confidence..."
+    },
+    {
+      "date": "January 2024",
+      "badgeCls": "bc",
+      "badgeText": "Coding",
+      "title": "Why coding is important for future careers",
+      "excerpt": "Whether you become a doctor, architect, or artist — understanding software will be a superpower in every field by 2030..."
+    }
+  ],
+  "testimonials": [
+    {
+      "quote": "Aarav consistently demonstrates curiosity, discipline, and leadership in every activity. He is one of the most motivated students I have taught in 15 years.",
+      "initials": "RG",
+      "aviBg": "#EEEDFE",
+      "aviColor": "#3C3489",
+      "name": "Mrs. Rekha Gupta",
+      "role": "Class Teacher · Sunrise International"
+    },
+    {
+      "quote": "The GEMMA Clubs have significantly improved Aarav's confidence and problem-solving abilities. We see a completely different child — more focused and self-driven.",
+      "initials": "PS",
+      "aviBg": "#E1F5EE",
+      "aviColor": "#085041",
+      "name": "Mr. Pradeep Sharma",
+      "role": "Parent"
+    },
+    {
+      "quote": "Aarav's abacus performance at state level was outstanding. His calculation speed puts him among the top 1% of students we have trained nationally.",
+      "initials": "AK",
+      "aviBg": "#FAECE7",
+      "aviColor": "#993C1D",
+      "name": "Anita Krishnan",
+      "role": "Abacus Coordinator · GEMMA"
+    }
+  ],
+  "contact": {
+    "email": "aarav.sharma@example.com",
+    "location": "New Delhi, India",
+    "school": "Sunrise International School",
+    "responseTime": "Within 24 hours",
+    "socials": [
+      { "icon": "ti-brand-linkedin", "title": "LinkedIn" },
+      { "icon": "ti-brand-twitter",  "title": "Twitter" },
+      { "icon": "ti-brand-youtube",  "title": "YouTube" },
+      { "icon": "ti-download",       "title": "Download resume" }
+    ]
+  },
+  "wordpress": [
+    {
+      "icon": "ti-palette",
+      "title": "Custom Colour Palette",
+      "desc": "Replaced the default theme palette with GEMMA brand tokens — purple #534AB7, teal #1D9E75, and coral #D85A30 — applied site-wide via CSS variables in child theme stylesheet.",
+      "tag": "Appearance",
+      "tagCls": "bp"
+    },
+    {
+      "icon": "ti-typography",
+      "title": "Typography Override",
+      "desc": "Enqueued Google Fonts (Inter + Playfair Display) via <code>wp_enqueue_style</code> in <code>functions.php</code> and overrode heading and body font stacks with custom CSS.",
+      "tag": "Typography",
+      "tagCls": "bt"
+    },
+    {
+      "icon": "ti-layout-navbar",
+      "title": "Sticky Header & Dark Toggle",
+      "desc": "Added a custom sticky nav with JS-powered dark mode toggle using <code>localStorage</code> persistence. Injected via child theme <code>header.php</code> partial.",
+      "tag": "Navigation",
+      "tagCls": "bc"
+    },
+    {
+      "icon": "ti-certificate",
+      "title": "Custom Post Type: Certificates",
+      "desc": "Registered a <code>certificate</code> CPT with custom fields (year, event, medal type) using <code>register_post_type()</code>. Gallery section auto-populates from CPT entries.",
+      "tag": "Custom CPT",
+      "tagCls": "ba"
+    },
+    {
+      "icon": "ti-bolt",
+      "title": "Performance Optimisations",
+      "desc": "Dequeued unused jQuery migrations, added lazy-loading to images via <code>add_filter</code>, and minified CSS/JS through a child-theme build step.",
+      "tag": "Performance",
+      "tagCls": "bp"
+    },
+    {
+      "icon": "ti-mail",
+      "title": "Contact Form Integration",
+      "desc": "Replaced default Contact Form 7 markup with a custom-styled template and hooked AJAX submission to a PHP handler in <code>functions.php</code> — no page reload on send.",
+      "tag": "Forms",
+      "tagCls": "bt"
+    }
+  ]
+}
